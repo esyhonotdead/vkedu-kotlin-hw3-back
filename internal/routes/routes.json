@@ -1,0 +1,41 @@
+[
+  {
+    "id": 1,
+    "name": "Прогулка по центру",
+    "city": "Москва",
+    "description": "Пешая прогулка по историческому центру Москвы.",
+    "tags": ["пешком", "история"],
+    "metrics": {"durationMinutes": 45, "distanceMeters": 2400},
+    "stops": [
+      {"name": "Театральная площадь", "type": "start", "latitude": 55.7597, "longitude": 37.6188},
+      {"name": "Красная площадь", "type": "waypoint", "latitude": 55.7536, "longitude": 37.6206},
+      {"name": "Парк Зарядье", "type": "end", "latitude": 55.7517, "longitude": 37.6253}
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Прогулка вдоль реки",
+    "city": "Москва",
+    "description": "Маршрут вдоль Москвы-реки от Крымского моста до Нескучного сада.",
+    "tags": ["пешком", "набережная"],
+    "metrics": {"durationMinutes": 60, "distanceMeters": 3200},
+    "stops": [
+      {"name": "Крымский мост", "type": "start", "latitude": 55.7340, "longitude": 37.5988},
+      {"name": "Пушкинская набережная", "type": "waypoint", "latitude": 55.7269, "longitude": 37.5928},
+      {"name": "Нескучный сад", "type": "end", "latitude": 55.7211, "longitude": 37.5897}
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Лесная тропа",
+    "city": "Москва",
+    "description": "Прогулка по лесным дорожкам Измайловского парка.",
+    "tags": ["пешком", "природа"],
+    "metrics": {"durationMinutes": 75, "distanceMeters": 4000},
+    "stops": [
+      {"name": "Вход в Измайловский парк", "type": "start", "latitude": 55.7766, "longitude": 37.7482},
+      {"name": "Аллея Большого Круга", "type": "waypoint", "latitude": 55.7718, "longitude": 37.7539},
+      {"name": "Круглый пруд", "type": "end", "latitude": 55.7716, "longitude": 37.7524}
+    ]
+  }
+]
