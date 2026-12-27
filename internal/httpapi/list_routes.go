@@ -1,7 +1,13 @@
 package httpapi
 
-import "net/http"
+import (
+	"net/http"
 
-func (h routeHandlers) listRoutes(w http.ResponseWriter, _ *http.Request) {
-	writeJSON(w, http.StatusOK, h.routes)
+	"vasko.vkedu.hw3.back/internal/routes"
+)
+
+func (h routeHandlers) listRoutes(w http.ResponseWriter, r *http.Request) {
+	filter := routes.Filter{}
+	matches, err := h.store.FindRoutes(r.Context(), filter)
+	writeResult(w, matches, err)
 }

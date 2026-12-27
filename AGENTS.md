@@ -2,7 +2,7 @@
 
 ## Project structure
 
-The repository contains a single Go module, `vasko.vkedu.hw3.back`. The root `go.mod` declares Go 1.27.4. The server entry point is in `cmd/server/`. HTTP handlers live in `internal/httpapi/`, and endpoint tests live in `tests/httpapi/`. The route models, filters, and embedded demo catalog live in `internal/routes/`. The initial SQL schema is in `migrations/`. Use the module path as the prefix when importing another package from this repository.
+The repository contains a single Go module, `vasko.vkedu.hw3.back`. The root `go.mod` declares Go 1.27.4. The server entry point is in `cmd/server/`. HTTP handlers live in `internal/httpapi/`, and endpoint tests live in `tests/httpapi/`. Route models and filters live in `internal/routes/`, the embedded demo catalog in `data/`, and MongoDB access code in `internal/mongostore/`. Use the module path as the prefix when importing another package from this repository.
 
 ## Build, test, and local development
 
