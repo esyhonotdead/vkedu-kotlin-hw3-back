@@ -1,22 +1,39 @@
 package httpapi_test
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"reflect"
 	"slices"
 	"testing"
 
+	"vasko.vkedu.hw3.back/data"
 	"vasko.vkedu.hw3.back/internal/httpapi"
 	"vasko.vkedu.hw3.back/internal/routes"
 )
 
+type testStore routes.Catalog
+
+func (s testStore) FindRoutes(_ context.Context, f routes.Filter) ([]routes.Route, error) {
+	return f.Apply(routes.Catalog(s)), nil
+}
+
+func (s testStore) ListFilters(context.Context) ([]routes.Tag, error) {
+	return s.Filters, nil
+}
+
 func TestRouteEndpoints(t *testing.T) {
-	router := httpapi.NewRouter([]routes.Route{
-		{ID: 1, Name: "Лесная тропа", City: "Москва", Tags: []string{"пешком", "природа"}},
-		{ID: 2, Name: "Прогулка по центру", City: "Казань", Tags: []string{"пешком", "история"}},
-	})
+	router := httpapi.NewRouter(testStore{Routes: []routes.Route{
+		{ID: 1, Name: "Лесная тропа", City: "Москва", TransportTypeID: 6, CategoryIDs: []int{2}},
+		{ID: 2, Name: "Прогулка по центру", City: "Казань", TransportTypeID: 6, CategoryIDs: []int{1}},
+	}, Filters: []routes.Tag{
+		{ID: 1, Name: "История", Type: "theme"},
+		{ID: 2, Name: "Природа", Type: "theme"},
+		{ID: 6, Name: "Пешком", Type: "transport"},
+	}})
 
 	walking := url.QueryEscape(" ПЕШКОМ ")
 	nature := url.QueryEscape("природа")
@@ -78,10 +95,10 @@ func TestRouteEndpoints(t *testing.T) {
 }
 
 func TestStopCoordinates(t *testing.T) {
-	router := httpapi.NewRouter([]routes.Route{{
+	router := httpapi.NewRouter(testStore{Routes: []routes.Route{{
 		Name:  "Center",
 		Stops: []routes.Stop{{Name: "Theater", Type: "start", Latitude: 55.7597, Longitude: 37.6188}},
-	}})
+	}}})
 
 	for _, path := range []string{"/api/v1/routes", "/api/v1/routes/search?name=Center"} {
 		t.Run(path, func(t *testing.T) {
@@ -97,6 +114,34 @@ func TestStopCoordinates(t *testing.T) {
 			stop := routes[0].Stops[0]
 			if stop["latitude"] != 55.7597 || stop["longitude"] != 37.6188 {
 				t.Errorf("stop coordinates are incorrect: %v", stop)
+			}
+		})
+	}
+}
+
+func TestCatalogResponses(t *testing.T) {
+	catalog, err := routes.LoadCatalog()
+	if err != nil {
+		t.Fatal(err)
+	}
+	router := httpapi.NewRouter(testStore(catalog))
+	for _, resource := range []string{"routes", "filters"} {
+		t.Run(resource, func(t *testing.T) {
+			source, err := data.Files.ReadFile(resource + ".json")
+			if err != nil {
+				t.Fatal(err)
+			}
+			response := httptest.NewRecorder()
+			router.ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/api/v1/"+resource, nil))
+			var got, want any
+			if err := json.Unmarshal(source, &want); err != nil {
+				t.Fatal(err)
+			}
+			if err := json.Unmarshal(response.Body.Bytes(), &got); err != nil {
+				t.Fatal(err)
+			}
+			if response.Code != http.StatusOK || !reflect.DeepEqual(got, want) {
+				t.Errorf("response differs from data/%s.json", resource)
 			}
 		})
 	}

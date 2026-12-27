@@ -1,0 +1,12 @@
+[
+  {"id": 1, "name": "История", "type": "theme"},
+  {"id": 2, "name": "Природа", "type": "theme"},
+  {"id": 3, "name": "Искусство", "type": "theme"},
+  {"id": 4, "name": "Архитектура", "type": "theme"},
+  {"id": 5, "name": "Еда", "type": "theme"},
+  {"id": 6, "name": "Пешком", "type": "transport"},
+  {"id": 7, "name": "На велосипеде", "type": "transport"},
+  {"id": 8, "name": "На автобусе", "type": "transport"},
+  {"id": 9, "name": "На метро", "type": "transport"},
+  {"id": 10, "name": "На машине", "type": "transport"}
+]

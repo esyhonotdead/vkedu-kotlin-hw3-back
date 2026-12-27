@@ -6,26 +6,31 @@ import (
 )
 
 type Route struct {
-	ID          int          `json:"id"`
-	Name        string       `json:"name"`
-	City        string       `json:"city"`
-	Description string       `json:"description"`
-	Tags        []string     `json:"tags"`
-	Metrics     RouteMetrics `json:"metrics"`
-	Stops       []Stop       `json:"stops"`
+	ID              int          `json:"id" bson:"_id"`
+	Name            string       `json:"name" bson:"name"`
+	City            string       `json:"city" bson:"city"`
+	Description     string       `json:"description" bson:"description"`
+	ImageURL        string       `json:"imageUrl" bson:"imageUrl"`
+	CategoryIDs     []int        `json:"categoryIds" bson:"categoryIds"`
+	TransportTypeID int          `json:"transportTypeId" bson:"transportTypeId"`
+	Highlights      []string     `json:"highlights" bson:"highlights"`
+	Metrics         RouteMetrics `json:"metrics" bson:"metrics"`
+	Stops           []Stop       `json:"stops" bson:"stops"`
 }
 
 type RouteMetrics struct {
-	StopCount       int `json:"stopCount"`
-	DurationMinutes int `json:"durationMinutes"`
-	DistanceMeters  int `json:"distanceMeters"`
+	DurationMinutes int `json:"durationMinutes" bson:"durationMinutes"`
+	DistanceMeters  int `json:"distanceMeters" bson:"distanceMeters"`
 }
 
 type Stop struct {
-	Name      string  `json:"name"`
-	Type      string  `json:"type"`
-	Latitude  float64 `json:"latitude"`
-	Longitude float64 `json:"longitude"`
+	ID          int     `json:"id" bson:"id"`
+	Description string  `json:"description" bson:"description"`
+	ImageURL    string  `json:"imageUrl" bson:"imageUrl"`
+	Name        string  `json:"name" bson:"name"`
+	Type        string  `json:"type" bson:"type"`
+	Latitude    float64 `json:"latitude" bson:"latitude"`
+	Longitude   float64 `json:"longitude" bson:"longitude"`
 }
 
 type Filter struct {
@@ -34,24 +39,25 @@ type Filter struct {
 	Tags []string
 }
 
-func (f Filter) Apply(routes []Route) []Route {
+func (f Filter) Apply(catalog Catalog) []Route {
 	name := strings.ToLower(f.Name)
 	matches := make([]Route, 0)
-	for _, route := range routes {
+	for _, route := range catalog.Routes {
 		if f.City != "" && !strings.EqualFold(route.City, f.City) {
 			continue
 		}
-		if strings.Contains(strings.ToLower(route.Name), name) && hasAllTags(route.Tags, f.Tags) {
+		if strings.Contains(strings.ToLower(route.Name), name) && route.hasAllTags(catalog.Filters, f.Tags) {
 			matches = append(matches, route)
 		}
 	}
 	return matches
 }
 
-func hasAllTags(routeTags, filterTags []string) bool {
-	for _, tag := range filterTags {
-		if !slices.ContainsFunc(routeTags, func(candidate string) bool {
-			return strings.EqualFold(candidate, tag)
+func (r Route) hasAllTags(filters []Tag, names []string) bool {
+	for _, name := range names {
+		if !slices.ContainsFunc(filters, func(tag Tag) bool {
+			return strings.EqualFold(tag.Name, name) &&
+				(tag.ID == r.TransportTypeID || slices.Contains(r.CategoryIDs, tag.ID))
 		}) {
 			return false
 		}
