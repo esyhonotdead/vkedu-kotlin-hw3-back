@@ -1,6 +1,6 @@
 # API каталога маршрутов
 
-Go-сервер читает маршруты и фильтры из MongoDB. Формат ответа для Android-приложения совпадает с [routes.json](data/routes.json) и [filters.json](data/filters.json).
+Go-сервер читает маршруты и фильтры из MongoDB. Исходные данные для Android-приложения хранятся в [routes.json](data/routes.json) и [filters.json](data/filters.json).
 
 ## Запуск через Docker Compose
 
@@ -42,6 +42,7 @@ go run ./cmd/server
 | Запрос | Результат |
 | --- | --- |
 | `GET /api/v1/filters` | Справочник тем и способов передвижения с полями `id`, `name`, `type`. |
+| `GET /api/v1/assets/route_1.jpg` | Обложка первого маршрута в формате JPEG. |
 | `GET /api/v1/routes` | Все маршруты |
 | `GET /api/v1/routes/city?city=Москва` | Маршруты указанного города. `city` обязателен. |
 | `GET /api/v1/routes/search?city=Москва&name=прогулка&tag=пешком` | Маршруты, которые соответствуют всем переданным фильтрам. Укажите хотя бы один из параметров `city`, `name` или `tag`. |
@@ -56,6 +57,12 @@ curl -G 'http://localhost:8080/api/v1/routes/search' \
   --data-urlencode 'name=прогулка' \
   --data-urlencode 'tag=пешком'
 ```
+
+## Фотографии маршрутов
+
+Список, поиск и выборка по городу возвращают полный адрес обложки в `imageUrl`. Например, при запросе из Android Emulator к `http://10.0.2.2:8080` первый маршрут получит адрес `http://10.0.2.2:8080/api/v1/assets/route_1.jpg`. Сервер использует адрес и протокол входящего запроса.
+
+Для новой обложки положите файл `route_<id>.jpg` в `data/assets/` и пересоберите сервер. В каталоге используйте путь `/api/v1/assets/route_<id>.jpg`. Если в MongoDB осталась заглушка с `https://example.com/`, API подставит имеющуюся обложку по ID без перезаписи базы.
 
 ## Формат ответа
 

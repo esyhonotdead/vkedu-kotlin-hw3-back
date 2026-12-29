@@ -1,6 +1,7 @@
 package httpapi_test
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"net/http"
@@ -133,6 +134,9 @@ func TestCatalogResponses(t *testing.T) {
 			}
 			response := httptest.NewRecorder()
 			router.ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/api/v1/"+resource, nil))
+			if resource == "routes" {
+				source = bytes.ReplaceAll(source, []byte("/api/v1/assets/"), []byte("http://example.com/api/v1/assets/"))
+			}
 			var got, want any
 			if err := json.Unmarshal(source, &want); err != nil {
 				t.Fatal(err)

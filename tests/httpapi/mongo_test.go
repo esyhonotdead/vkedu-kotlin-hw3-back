@@ -46,6 +46,9 @@ func TestMongoCatalog(t *testing.T) {
 		t.Fatal(err)
 	}
 	router := httpapi.NewRouter(store)
+	for i := range catalog.Routes {
+		catalog.Routes[i].ImageURL = "http://example.com" + catalog.Routes[i].ImageURL
+	}
 	check := func(path string, want any) {
 		t.Helper()
 		res := httptest.NewRecorder()
