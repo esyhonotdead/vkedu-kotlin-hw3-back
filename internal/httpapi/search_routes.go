@@ -22,5 +22,5 @@ func (h routeHandlers) searchRoutes(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "name, tag or city is required"})
 		return
 	}
-	writeJSON(w, http.StatusOK, filter.Apply(h.routes))
+	h.respondRoutes(w, r, filter)
 }

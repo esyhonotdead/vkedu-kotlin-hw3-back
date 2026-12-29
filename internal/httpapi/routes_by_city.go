@@ -14,5 +14,5 @@ func (h routeHandlers) routesByCity(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	filter := routes.Filter{City: city}
-	writeJSON(w, http.StatusOK, filter.Apply(h.routes))
+	h.respondRoutes(w, r, filter)
 }

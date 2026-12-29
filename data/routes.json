@@ -1,0 +1,335 @@
+[
+  {
+    "id": 1,
+    "name": "Прогулка по центру",
+    "city": "Москва",
+    "imageUrl": "/api/v1/assets/route_1.jpg",
+    "description": "Пешая прогулка по историческому центру Москвы.",
+    "categoryIds": [1, 4],
+    "transportTypeId": 6,
+    "metrics": {
+      "durationMinutes": 45,
+      "distanceMeters": 2400
+    },
+    "highlights": [
+      "Красивые места для фотографий",
+      "Историческая архитектура",
+      "Необычные истории о Москве"
+    ],
+    "stops": [
+      {
+        "id": 1,
+        "name": "Театральная площадь",
+        "type": "start",
+        "description": "Одна из центральных площадей Москвы.",
+        "imageUrl": "https://example.com/stop1.jpg",
+        "latitude": 55.7597,
+        "longitude": 37.6188
+      },
+      {
+        "id": 2,
+        "name": "Красная площадь",
+        "type": "waypoint",
+        "description": "Исторический центр Москвы.",
+        "imageUrl": "https://example.com/stop2.jpg",
+        "latitude": 55.7536,
+        "longitude": 37.6206
+      },
+      {
+        "id": 3,
+        "name": "Парк Зарядье",
+        "type": "end",
+        "description": "Современное парковое пространство.",
+        "imageUrl": "https://example.com/stop3.jpg",
+        "latitude": 55.7517,
+        "longitude": 37.6253
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Прогулка вдоль реки",
+    "city": "Москва",
+    "imageUrl": "/api/v1/assets/route_2.jpg",
+    "description": "Маршрут вдоль Москвы-реки от Крымского моста до Нескучного сада.",
+    "categoryIds": [2],
+    "transportTypeId": 6,
+    "metrics": {
+      "durationMinutes": 60,
+      "distanceMeters": 3200
+    },
+    "highlights": [
+      "Живописные виды на Москву-реку",
+      "Прогулка по набережной",
+      "Зелёные уголки города"
+    ],
+    "stops": [
+      {
+        "id": 4,
+        "name": "Крымский мост",
+        "type": "start",
+        "description": "Мост через Москву-реку.",
+        "imageUrl": "https://example.com/stop4.jpg",
+        "latitude": 55.7340,
+        "longitude": 37.5988
+      },
+      {
+        "id": 5,
+        "name": "Пушкинская набережная",
+        "type": "waypoint",
+        "description": "Прогулочная зона вдоль Москвы-реки.",
+        "imageUrl": "https://example.com/stop5.jpg",
+        "latitude": 55.7269,
+        "longitude": 37.5928
+      },
+      {
+        "id": 6,
+        "name": "Нескучный сад",
+        "type": "end",
+        "description": "Исторический сад с уютными аллеями.",
+        "imageUrl": "https://example.com/stop6.jpg",
+        "latitude": 55.7211,
+        "longitude": 37.5897
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Лесная тропа",
+    "city": "Москва",
+    "imageUrl": "/api/v1/assets/route_3.jpg",
+    "description": "Прогулка по лесным дорожкам Измайловского парка вдали от городской суеты.",
+    "categoryIds": [2],
+    "transportTypeId": 6,
+    "metrics": {
+      "durationMinutes": 75,
+      "distanceMeters": 4000
+    },
+    "highlights": [
+      "Тихие лесные тропы",
+      "Отдых на природе",
+      "Живописные водоёмы"
+    ],
+    "stops": [
+      {
+        "id": 7,
+        "name": "Вход в Измайловский парк",
+        "type": "start",
+        "description": "Начальная точка лесной прогулки.",
+        "imageUrl": "https://example.com/stop7.jpg",
+        "latitude": 55.7766,
+        "longitude": 37.7482
+      },
+      {
+        "id": 8,
+        "name": "Аллея Большого Круга",
+        "type": "waypoint",
+        "description": "Прогулочная аллея среди деревьев.",
+        "imageUrl": "https://example.com/stop8.jpg",
+        "latitude": 55.7718,
+        "longitude": 37.7539
+      },
+      {
+        "id": 9,
+        "name": "Круглый пруд",
+        "type": "end",
+        "description": "Живописный водоём для спокойного отдыха.",
+        "imageUrl": "https://example.com/stop9.jpg",
+        "latitude": 55.7716,
+        "longitude": 37.7524
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Сердце Петербурга",
+    "city": "Санкт-Петербург",
+    "imageUrl": "/api/v1/assets/route_4.jpg",
+    "description": "Прогулка по историческому центру Петербурга среди величественных дворцов, памятников и площадей.",
+    "categoryIds": [1, 3, 4],
+    "transportTypeId": 6,
+    "metrics": {
+      "durationMinutes": 90,
+      "distanceMeters": 1500
+    },
+    "highlights": [
+      "Архитектура императорского Петербурга",
+      "Живописные виды на Неву",
+      "Знаменитые памятники города",
+      "Красивые места для фотографий"
+    ],
+    "stops": [
+      {
+        "id": 10,
+        "name": "Дворцовая площадь",
+        "type": "start",
+        "description": "Главная площадь города с видом на Зимний дворец и Александровскую колонну.",
+        "imageUrl": "https://example.com/stop10.jpg",
+        "latitude": 59.93928,
+        "longitude": 30.31538
+      },
+      {
+        "id": 11,
+        "name": "Медный всадник",
+        "type": "waypoint",
+        "description": "Знаменитый памятник Петру I на Сенатской площади.",
+        "imageUrl": "https://example.com/stop11.jpg",
+        "latitude": 59.93668,
+        "longitude": 30.30176
+      },
+      {
+        "id": 12,
+        "name": "Исаакиевский собор",
+        "type": "end",
+        "description": "Величественный собор и один из архитектурных символов Петербурга.",
+        "imageUrl": "https://example.com/stop12.jpg",
+        "latitude": 59.93407,
+        "longitude": 30.30614
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Вкус и история старой Коломны",
+    "city": "Коломна",
+    "imageUrl": "/api/v1/assets/route_5.jpg",
+    "description": "Путешествие по старинным улицам Коломны, знакомство с купеческой культурой и традиционными русскими сладостями.",
+    "categoryIds": [1, 4, 5],
+    "transportTypeId": 6,
+    "metrics": {
+      "durationMinutes": 150,
+      "distanceMeters": 1400
+    },
+    "highlights": [
+      "Атмосфера старинного русского города",
+      "Историческая архитектура",
+      "Прогулка по территории кремля",
+      "Знакомство с коломенской пастилой"
+    ],
+    "stops": [
+      {
+        "id": 13,
+        "name": "Коломенский кремль",
+        "type": "start",
+        "description": "Старинная крепость с сохранившимися башнями и крепостными стенами.",
+        "imageUrl": "https://example.com/stop13.jpg",
+        "latitude": 55.10280,
+        "longitude": 38.75453
+      },
+      {
+        "id": 14,
+        "name": "Пятницкие ворота",
+        "type": "waypoint",
+        "description": "Исторические парадные ворота Коломенского кремля.",
+        "imageUrl": "https://example.com/stop14.jpg",
+        "latitude": 55.10578,
+        "longitude": 38.76332
+      },
+      {
+        "id": 15,
+        "name": "Музей коломенской пастилы",
+        "type": "end",
+        "description": "Музей, посвящённый истории и традициям приготовления коломенской пастилы.",
+        "imageUrl": "https://example.com/stop15.jpg",
+        "latitude": 55.10467,
+        "longitude": 38.76993
+      }
+    ]
+  },
+    {
+    "id": 6,
+    "name": "Над Волгой",
+    "city": "Нижний Новгород",
+    "imageUrl": "/api/v1/assets/route_6.jpg",
+    "description": "Прогулка по историческому центру Нижнего Новгорода с живописными видами на Волгу, старинными башнями и спуском к набережной.",
+    "categoryIds": [1, 2, 4],
+    "transportTypeId": 6,
+    "metrics": {
+      "durationMinutes": 60,
+      "distanceMeters": 1100
+    },
+    "highlights": [
+      "Исторические стены Нижегородского кремля",
+      "Панорамные виды на Волгу",
+      "Прогулка по Чкаловской лестнице",
+      "Красивые места для фотографий"
+    ],
+    "stops": [
+      {
+        "id": 16,
+        "name": "Нижегородский кремль",
+        "type": "start",
+        "description": "Старинная крепость в историческом центре города. Начало маршрута у Дмитриевской башни.",
+        "imageUrl": "https://example.com/stop16.jpg",
+        "latitude": 56.32667,
+        "longitude": 44.00611
+      },
+      {
+        "id": 17,
+        "name": "Чкаловская лестница",
+        "type": "waypoint",
+        "description": "Монументальная лестница, соединяющая верхнюю и нижнюю набережные Волги.",
+        "imageUrl": "https://example.com/stop17.jpg",
+        "latitude": 56.33083,
+        "longitude": 44.00944
+      },
+      {
+        "id": 18,
+        "name": "Катер Герой",
+        "type": "end",
+        "description": "Исторический памятник речному флоту на Нижне-Волжской набережной.",
+        "imageUrl": "https://example.com/stop18.jpg",
+        "latitude": 56.33129,
+        "longitude": 44.00939
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Культурное сердце Сибири",
+    "city": "Новосибирск",
+    "imageUrl": "/api/v1/assets/route_7.jpg",
+    "description": "Прогулка от живописной набережной Оби до исторического центра Новосибирска, знакомство с природой и архитектурой города.",
+    "categoryIds": [1, 2, 4],
+    "transportTypeId": 6,
+    "metrics": {
+      "durationMinutes": 90,
+      "distanceMeters": 3000
+    },
+    "highlights": [
+      "Живописные виды на Обь",
+      "Архитектура разных эпох",
+      "Зелёные пространства в центре города",
+      "История столицы Сибири"
+    ],
+    "stops": [
+      {
+        "id": 19,
+        "name": "Михайловская набережная",
+        "type": "start",
+        "description": "Благоустроенная прогулочная зона на берегу Оби с панорамными видами на реку и мосты.",
+        "imageUrl": "https://example.com/stop19.jpg",
+        "latitude": 55.0092,
+        "longitude": 82.9294
+      },
+      {
+        "id": 21,
+        "name": "Собор Александра Невского",
+        "type": "waypoint",
+        "description": "Исторический краснокирпичный собор в неовизантийском стиле.",
+        "imageUrl": "https://example.com/stop21.jpg",
+        "latitude": 55.01953,
+        "longitude": 82.92253
+      },
+      {
+        "id": 20,
+        "name": "Первомайский сквер",
+        "type": "end",
+        "description": "Зелёное городское пространство с фонтанами, скульптурами и прогулочными дорожками.",
+        "imageUrl": "https://example.com/stop20.jpg",
+        "latitude": 55.02778,
+        "longitude": 82.91861
+      }
+    ]
+  }
+]
