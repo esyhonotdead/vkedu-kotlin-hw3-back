@@ -14,6 +14,5 @@ func (h routeHandlers) routesByCity(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	filter := routes.Filter{City: city}
-	matches, err := h.store.FindRoutes(r.Context(), filter)
-	writeResult(w, matches, err)
+	h.respondRoutes(w, r, filter)
 }

@@ -21,6 +21,7 @@ type routeHandlers struct {
 func NewRouter(store Store) *http.ServeMux {
 	handlers := routeHandlers{store: store}
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/v1/assets/{file}", routeImage)
 	mux.HandleFunc("GET /api/v1/routes", handlers.listRoutes)
 	mux.HandleFunc("GET /api/v1/routes/city", handlers.routesByCity)
 	mux.HandleFunc("GET /api/v1/routes/search", handlers.searchRoutes)
